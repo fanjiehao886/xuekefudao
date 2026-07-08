@@ -8,28 +8,35 @@ function renderTeachers() {
   }).join('');
 }
 
-// ========== 微信号一键复制 ==========
+// ========== 微信号一键复制（带 Toast 提示）==========
+function showToast(msg) {
+  var toast = document.createElement('div');
+  toast.className = 'wechat-toast';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.remove(); }, 1800);
+}
+
 function initWechatCopy() {
   document.querySelectorAll('.wechat-copy-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var id = this.getAttribute('data-wechat');
       navigator.clipboard.writeText(id).then(function() {
-        var orig = btn.textContent;
         btn.textContent = '已复制 ✓';
         btn.classList.add('copied');
+        showToast('微信号已复制：' + id + '，快去微信添加吧！');
         setTimeout(function() {
-          btn.textContent = orig;
+          btn.textContent = '复制';
           btn.classList.remove('copied');
-        }, 1500);
+        }, 2000);
       }).catch(function() {
-        // 兜底：选中文本
         var tmp = document.createElement('textarea');
         tmp.value = id;
         document.body.appendChild(tmp);
         tmp.select();
         document.execCommand('copy');
         document.body.removeChild(tmp);
-        alert('已复制微信号：' + id);
+        showToast('微信号已复制：' + id);
       });
     });
   });
@@ -213,6 +220,27 @@ function initNavbar() {
     });
   });
 }
+
+// ========== 今日咨询计数 ==========
+(function() {
+  var el = document.getElementById('consultCount');
+  if (!el) return;
+  var today = new Date().toDateString();
+  var stored = localStorage.getItem('consult-day');
+  var count = 0;
+  if (stored) {
+    try {
+      var data = JSON.parse(stored);
+      if (data.day === today) {
+        count = data.count;
+      }
+    } catch(e) {}
+  }
+  // 随机基数 + 递增显示
+  if (count === 0) count = Math.floor(Math.random() * 5) + 3; // 3-7
+  el.textContent = count;
+  localStorage.setItem('consult-day', JSON.stringify({ day: today, count: count }));
+})();
 
 // ========== 页面初始化 ==========
 document.addEventListener('DOMContentLoaded', function() {

@@ -594,7 +594,63 @@ section { padding: 80px 0; }
 .article-nav a { color: var(--primary); font-weight: 500; transition: color 0.2s; }
 .article-nav a:hover { color: var(--primary-dark); }
 
+/* ========== 移动端底部悬浮条 ========== */
+#mobile-bar {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+  background: #fff; border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  padding: 10px 16px;
+  justify-content: space-between; align-items: center;
+}
+.mobile-bar-text { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+.mobile-bar-btn {
+  background: var(--primary); color: #fff; border: none;
+  padding: 10px 20px; border-radius: 20px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; transition: background 0.2s;
+}
+.mobile-bar-btn:hover { background: var(--primary-dark); }
+
+/* 微信复制成功 Toast */
+.wechat-toast {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: rgba(0,0,0,0.82); color: #fff; padding: 14px 28px;
+  border-radius: 10px; font-size: 15px; font-weight: 600; z-index: 9999;
+  animation: toastIn 0.3s ease;
+  pointer-events: none;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+
+/* ========== 首页特色区块：今日咨询 ========== */
+.hero-consult-today {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px; padding: 6px 14px;
+  background: rgba(16,185,129,0.2); border-radius: 14px;
+  font-size: 12px; color: #6EE7B7; font-weight: 600;
+}
+.hero-consult-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #10B981; animation: pulse-dot 1.5s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* 文章页底部CTA加强 */
+.article-cta { border: 2px solid var(--primary); }
+.article-cta .btn-primary-lg {
+  box-shadow: 0 4px 16px rgba(79,70,229,0.3);
+}
+
 @media (max-width: 768px) {
+  #mobile-bar { display: flex; }
+  #float-btn { bottom: 70px; }
+
   .blog-card { padding: 20px; }
   .blog-card h2 { font-size: 17px; }
   .article-header h1 { font-size: 22px; }

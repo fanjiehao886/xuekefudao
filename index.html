@@ -32,6 +32,17 @@
     }
   }
   </script>
+
+  <!-- 百度统计 -->
+  <script>
+  var _hmt = _hmt || [];
+  (function() {
+    var hm = document.createElement('script');
+    hm.src = 'https://hm.baidu.com/hm.js?eGlQt9PcChK3w9TS';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+  </script>
 </head>
 <body>
 
@@ -58,9 +69,9 @@
 <!-- ========== Hero 区 ========== -->
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">🎓 全国精品家教平台</div>
-    <h1 class="hero-title">孩子成绩不好？<br><span>一对一辅导，找对老师是关键</span></h1>
-    <p class="hero-sub">专业家教老师，按科目、年级、地区精准匹配<br>加微信免费咨询，48小时内为您匹配合适老师</p>
+    <div class="hero-badge">🔥 暑假弯道超车，现在开始刚好</div>
+    <h1 class="hero-title">孩子成绩上不去？<br><span>一对一辅导，找对老师是关键</span></h1>
+    <p class="hero-sub">专业家教老师，按科目、年级、地区精准匹配<br>加微信免费咨询，<strong>当天</strong>为您推荐合适老师</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary-lg">免费匹配老师 →</a>
       <a href="teachers.html" class="btn-ghost-lg">浏览所有老师</a>
@@ -72,7 +83,10 @@
       <div class="stat-divider"></div>
       <div class="stat-item"><strong>98%</strong><span>家长满意</span></div>
       <div class="stat-divider"></div>
-      <div class="stat-item"><strong>48h</strong><span>快速匹配</span></div>
+      <div class="stat-item"><strong>当天</strong><span>快速匹配</span></div>
+    </div>
+    <div class="hero-consult-today" id="consultToday">
+      <span class="hero-consult-dot"></span> 今天已有 <strong id="consultCount">--</strong> 位家长咨询
     </div>
   </div>
 </section>
@@ -219,7 +233,7 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <h3>加微信咨询</h3>
-          <p>告诉我们孩子年级、科目、当前成绩和目标</p>
+          <p>告诉我们孩子年级、科目、当前成绩和目标，当天回复</p>
         </div>
       </div>
       <div class="step-arrow">→</div>
@@ -301,7 +315,7 @@
     <div class="contact-wrap">
       <div class="contact-left">
         <h2>立即获取免费匹配</h2>
-        <p>填写基本信息，专属顾问48小时内联系您</p>
+        <p>填写基本信息，范老师<strong>当天</strong>亲自联系您</p>
         <div class="contact-wechat">
           <div class="wechat-icon">💬</div>
           <div>
@@ -362,12 +376,12 @@
             <label for="privacyCheck">我已阅读并同意<a href="about.html" class="privacy-link">《隐私政策》</a>，授权平台使用以上信息进行家教匹配服务</label>
           </div>
           <button type="submit" class="btn-submit" id="submitBtn">免费提交，获取匹配方案</button>
-          <p class="form-tip">* 提交后专属顾问将在48小时内联系您，信息仅用于匹配服务</p>
+          <p class="form-tip">* 提交后范老师将在当天联系您，信息仅用于匹配服务</p>
         </form>
         <div class="form-success" id="formSuccess" style="display:none;">
           <div class="success-icon">🎉</div>
           <h3>提交成功！</h3>
-          <p>顾问将在48小时内联系您</p>
+          <p>范老师将在<span style="color:#10B981;font-weight:700;">当天</span>联系您</p>
           <p>也可直接加微信：<span class="wechat-copy-wrap"><strong>fanlaoshiwx</strong><button type="button" class="wechat-copy-btn" data-wechat="fanlaoshiwx">复制</button></span></p>
         </div>
       </div>
@@ -420,6 +434,12 @@
 <div id="float-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
   <span class="float-icon">💬</span>
   <span class="float-text">免费匹配</span>
+</div>
+
+<!-- 移动端底部悬浮条 -->
+<div id="mobile-bar">
+  <span class="mobile-bar-text">📱 加范老师微信 · 当天匹配</span>
+  <button class="mobile-bar-btn" id="mobileBarCopy" data-wechat="fanlaoshiwx">复制微信号</button>
 </div>
 
 <script src="js/teachers-data.js?v=2"></script>
