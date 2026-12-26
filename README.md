@@ -20,7 +20,7 @@
 - `api/contact.js` - Vercel Serverless 函数（表单提交接口）
 
 ## 关键配置
-- 微信号：fanlaoshiwx（全站已添加一键复制按钮）
+- 微信号：fanlaoshixk（全站已添加一键复制按钮）
 - 表单：POST 到 `/api/contact`，Vercel Serverless 处理
 - 表单验证：已添加手机号格式校验 + 隐私政策勾选框
 - SEO：sitemap.xml + robots.txt + OG标签 + canonical + 结构化数据已配置
